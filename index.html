@@ -1663,6 +1663,159 @@
     .line-toggle{top:52px;right:10px;min-height:2.6rem;
       padding:7px 14px;font-size:.88rem}
   }
+
+  /* ===== first visit: one next step, quiet marks, loud price entry =====
+     A first-time user should not have to decode the screen: one line
+     says the next move, untouched parts are small faint dots on thin
+     lines (the whole face still shows, so balance is readable), only
+     the part actually touched grows and carries its name and strength,
+     and the price entry appears only once the face has changed, saying
+     why it is worth tapping. */
+  .first-guide{order:2;flex:none;min-height:2.3rem;margin:0;
+    padding:8px 14px 2px;background:#fff;
+    font-size:.92rem;font-weight:900;line-height:1.55;color:var(--ink);
+    text-align:center}
+  .first-guide b{color:var(--coral);margin-right:6px}
+  .drag-handle{width:20px;height:20px;margin:-10px 0 0 -10px;
+    border-width:2px;background:rgba(14,107,98,.16);
+    box-shadow:0 1px 5px rgba(0,0,0,.28),inset 0 0 0 1.5px rgba(14,107,98,.55)}
+  .drag-handle::before{inset:-13px}
+  .drag-handle.changed{width:24px;height:24px;margin:-12px 0 0 -12px;
+    background:rgba(184,92,56,.34)}
+  .drag-handle.changed::after{font-size:.6rem;padding:1px 6px;opacity:.94}
+  .drag-handle.selected{width:38px;height:38px;margin:-19px 0 0 -19px;
+    background:rgba(184,92,56,.5)}
+  .drag-handle.selected::after{font-size:.76rem;padding:3px 10px;opacity:1}
+  .ps-row .ps-val{min-width:5.4em;font-size:.9rem}
+  .slider-head .val{min-width:5.2em;font-size:.98rem}
+  .slider-scale-legend{margin:8px 0 0;font-size:.8rem;font-weight:700;
+    color:var(--muted);line-height:1.65}
+  #gotoRealityBtn[hidden],#clampBtn[hidden],#adjustPriceBtn[hidden]{
+    display:none!important}
+  .reality-bar.has-change{background:#fdf6f1;flex-wrap:wrap}
+  .reality-bar.has-change #gotoRealityBtn{flex:1 1 100%;order:5;
+    margin:2px 0 0;padding:12px 16px;min-height:3.2rem;font-size:1rem;
+    border-radius:999px;background:var(--coral);border-color:var(--coral);
+    box-shadow:0 10px 24px rgba(184,92,56,.30);white-space:normal;
+    line-height:1.45}
+  .adjust-cta #adjustPriceBtn{background:var(--coral);
+    border-color:var(--coral);white-space:normal;line-height:1.45}
+  @media (max-width:699.98px){
+    .first-guide{font-size:.87rem;padding:7px 10px 1px}
+    .adjust-layout.detail-mode .first-guide{display:none}
+    .stage-card:has(.align-layer:not([hidden])) .first-guide{display:none}
+    .reality-bar.has-change #gotoRealityBtn{font-size:.98rem;
+      min-height:3.3rem}
+  }
+  @container aura (min-width:700px){
+    .adjust-col .first-guide{order:0;background:#fff;
+      border:1px solid var(--line);border-radius:18px;padding:14px 16px;
+      box-shadow:0 8px 24px rgba(31,64,56,.06);text-align:left;
+      font-size:.95rem}
+    .drag-handle{width:22px;height:22px;margin:-11px 0 0 -11px}
+    .drag-handle.changed{width:26px;height:26px;margin:-13px 0 0 -13px}
+    .drag-handle.selected{width:40px;height:40px;margin:-20px 0 0 -20px}
+    .adjust-col .reality-bar.has-change{flex-wrap:wrap}
+    .adjust-col .reality-bar.has-change #gotoRealityBtn{flex:1 1 100%;
+      margin:0;font-size:.95rem}
+  }
+
+  /* ===== the face is never covered by its own controls =====
+     On a real phone the source/view tabs sat on the forehead, the
+     line toggle was a huge pill across the eyes and nose, and the
+     compare/points buttons covered the chin and neck: the photo
+     was the smallest thing on its own screen. Now the tabs live
+     above the photo (outside it) at every width, the only things
+     left on the photo are small corner chips over the background
+     and shoulders, and the photo itself is scaled down a step so
+     the whole head and shoulders sit inside the frame with margin
+     around them. Eyes, nose, mouth and chin stay uncovered. */
+  .line-toggle{top:8px;right:8px;min-height:2rem;padding:4px 11px;
+    font-size:.76rem;border-width:1.5px;
+    box-shadow:0 3px 10px rgba(10,25,32,.28)}
+  .stage .lbl{top:8px;font-size:.58rem;padding:3px 8px;letter-spacing:.1em}
+  .swipe-hint{top:36px;font-size:.66rem;padding:3px 9px}
+  .status{top:36px;bottom:auto;left:8px;max-width:62%;font-size:.68rem;
+    padding:4px 9px}
+  .stage-chips{left:8px;right:auto;bottom:8px;gap:5px}
+  .stage-chips .view-btn{flex:none;min-height:2rem;padding:4px 13px;
+    font-size:.78rem}
+  .photo-slider{left:8px;right:8px;bottom:44px;padding:6px 12px 7px}
+  .handle::after{width:32px;height:32px;font-size:.6rem;top:12%}
+  .top-links a{display:inline-block;margin-left:18px;padding:6px 2px;
+    color:var(--muted);font-size:.86rem;font-weight:700;
+    border-bottom:1px solid var(--line);text-decoration:none}
+  .top-links a[hidden]{display:none}
+  @media (max-width:699.98px){
+    /* tabs above the photo, not on the forehead */
+    .topbar{position:static;order:1;padding:8px 10px 4px;background:#fff}
+    .topbar .tabs button,.topbar .view-seg button{font-size:.84rem;
+      min-height:2rem;padding:4px 1px}
+    /* a step smaller, with margin: head and shoulders inside */
+    .stage-wrap{background:#eef3f0}
+    .stage{width:min(94cqw,76cqh);border-radius:14px}
+    .adjust-layout.detail-mode .stage{width:100%;border-radius:0}
+    .adjust-layout.detail-mode .line-toggle{top:6px;right:6px;
+      min-height:1.8rem;padding:3px 9px;font-size:.7rem}
+    /* compact bars under the photo give the height back */
+    .first-guide{min-height:0;padding:6px 10px 0;font-size:.85rem}
+    .preset-bar{padding:6px 10px 7px}
+    .preset-bar-label{font-size:.74rem;margin-bottom:4px}
+    .preset-bar .preset{min-height:2.05rem;padding:3px 10px;font-size:.79rem}
+    .reality-bar.has-change #gotoRealityBtn{min-height:2.9rem;
+      font-size:.94rem;padding:9px 14px}
+    .sheet-toggle{min-height:44px}
+    .adjust-col{flex-basis:clamp(104px,15dvh,140px)}
+    .adjust-layout.detail-mode .adjust-col{flex-basis:auto}
+    .retake-btn{min-height:3rem;font-size:1rem}
+  }
+  @container aura (min-width:700px){
+    /* tabs and retake stay in the card, above/below the photo;
+       only the guide/presets/verdict move to the right column */
+    .adjust-layout{grid-template-columns:
+      min(calc((100dvh - 216px)*.8 + 28px),calc(100% - 216px))
+      minmax(0,1fr)}
+    .stage-card{flex-direction:column;align-items:stretch;
+      justify-content:flex-start;padding:10px 14px}
+    .stage-card .topbar{position:static;order:0;padding:0 0 8px}
+    .stage-wrap{order:1;flex:1;min-height:0;width:100%;display:flex;
+      align-items:center;justify-content:center;container-type:size}
+    .stage{width:min(94cqw,76cqh)}
+    .stage-card .retake-bar{order:2;position:static;transform:none;width:auto;
+      background:transparent;border:0;padding:8px 0 0}
+    .stage-card .retake-btn{width:100%;min-height:2.8rem;
+      padding:7px 18px;font-size:.95rem}
+    .line-toggle{top:8px;right:8px}
+    .stage .lbl{top:8px}
+    .swipe-hint{top:36px}
+    .stage-chips{left:8px;right:auto;bottom:8px}
+    .stage-chips .view-btn{min-height:2rem;font-size:.78rem}
+    .photo-slider{left:8px;right:8px;bottom:44px}
+    .status{bottom:auto}
+  }
+
+  /* ===== the face never shrinks because the face changed =====
+     Changing the face used to add a full-width price CTA row (and
+     an undo button) under the photo; the stage is sized by the
+     height left over, so the face itself got smaller the moment
+     it was edited. The price entry already lives in the detail
+     header and at the foot of the detail pane, and the bottom
+     navigation carries 価格比較 on every screen, so on phones
+     the imagine screen keeps only the one-line verdict strip:
+     no CTA row, no extra buttons, no wrapping. Every bar under
+     the photo is the same height before and after a change, so
+     the face stays at its untouched size. Detail mode keeps the
+     CTA beside the preview, where it cannot shrink anything. */
+  @media (max-width:699.98px){
+    .adjust-layout:not(.detail-mode) .reality-bar{flex-wrap:nowrap}
+    .adjust-layout:not(.detail-mode) #gotoRealityBtn,
+    .adjust-layout:not(.detail-mode) #undoBtn,
+    .adjust-layout:not(.detail-mode) #clampBtn{display:none!important}
+    .adjust-layout:not(.detail-mode) .reality-word{
+      overflow:hidden;text-overflow:ellipsis}
+    .first-guide{white-space:nowrap;overflow:hidden;
+      text-overflow:ellipsis}
+  }
 </style>
 </head>
 <body>
@@ -1706,6 +1859,7 @@
       </nav>
       <div class="top-links">
         <button type="button" data-open-refs>中立性の確認方法と、料金の出典 →</button>
+        <a id="githubTopLink" href="assets/aura-github-pages.zip" download hidden>GitHub Pages用一式（zip）↓</a>
       </div>
     </div>
   </section>
@@ -1965,11 +2119,12 @@
         </div>
       </div>
       </div>
+      <p class="first-guide" id="firstGuide" aria-live="polite"><b>次の一手</b>気になる所の点を引くか、完成像を押す</p>
       <div class="retake-bar" id="retakeBar" hidden>
         <button class="retake-btn" id="retakeBtn" type="button"><span id="retakeLabel">撮り直す</span><small>カメラで撮る／写真を選ぶ</small></button>
       </div>
       <div class="preset-bar" aria-label="完成像プリセット">
-        <p class="preset-bar-label">まず、完成像を選ぶ</p>
+        <p class="preset-bar-label">完成像（押すだけで顔が変わる）</p>
         <div class="presets" id="presets"></div>
       </div>
       <p class="pose-note" id="poseNote" hidden></p>
@@ -1985,16 +2140,16 @@
         <span class="kicker">現実チェック</span>
         <span class="reality-word lv0" id="realityWord">—</span>
         <span class="reality-sum" id="realitySum"></span>
-        <button class="btn" id="clampBtn" type="button">現実の範囲に戻す</button>
+        <button class="btn" id="clampBtn" type="button" hidden>現実の範囲に戻す</button>
         <button class="btn undo-btn" id="undoBtn" type="button" hidden>元に戻す</button>
-        <button class="btn primary" id="gotoRealityBtn" type="button">価格比較へ →</button>
+        <button class="btn primary" id="gotoRealityBtn" type="button" hidden>この顔だと総額いくら・何日休むか見る →</button>
       </div>
     </section>
     </div>
     <div class="adjust-col" id="adjustCol">
       <button class="sheet-toggle" id="sheetToggle" type="button" aria-expanded="false">
         <span class="sheet-grip" aria-hidden="true"></span>
-        <span class="row"><span class="sheet-toggle-label">詳しく調整する（スライダー）</span><span class="sheet-toggle-arrow" aria-hidden="true">↑</span></span>
+        <span class="row"><span class="sheet-toggle-label">部位ごとに細かく調整</span><span class="sheet-toggle-arrow" aria-hidden="true">↑</span></span>
       </button>
       <div class="part-chips" id="partChips" aria-label="写真の中で変える部位"></div>
       <div class="card changed-card" aria-label="何をどう変えたか">
@@ -2004,10 +2159,11 @@
       </div>
       <section class="card controls-card" aria-label="部位パラメータ" id="controlsCard">
         <div class="controls-head">
-          <h2 class="serif" id="controlsTitle">横顔を変える</h2>
+          <h2 class="serif" id="controlsTitle">部位ごとに細かく調整（横顔）</h2>
           <button class="btn primary" id="downloadBtn">アフターを保存</button>
         </div>
-        <p class="check-lead controls-lead">直感的に変えるなら、顔に全部出ている印を直接引っ張るかバーで。詳しく変えるならここでスクロールしながら1つずつ。どちらも同じ値が動きます。緑の帯は現実の範囲の目安です。</p>
+        <p class="check-lead controls-lead">写真の中の点を引くのが大まかな調整、ここが部位ごとの細かい調整です。どちらも同じ値が動きます。緑の帯は現実の範囲の目安です。</p>
+        <p class="slider-scale-legend">真ん中が0（変えない）。端に寄せるほど変化は強くなります。%は変化の強さで、手術結果の変化率ではありません。</p>
         <div class="slider-list" id="sliderList"></div>
         <p class="zone-legend"><span class="sw"></span>緑の帯＝一般的な施術の変化幅を踏まえた編集上の目安（確定した医学的範囲ではありません）。帯の外は目安を超えた変化で、一般的な施術では届きにくい可能性が高くなります。%は写真ワープの強さで、手術結果の変化率ではありません。対応する一般的な施術が見当たらない方向には帯がありません。</p>
         <p class="disclaimer">※ イメージ確認用であり、実際の仕上がりを予測・保証するものではありません。検討する場合は必ず医師の診察を受けてください。</p>
@@ -2026,12 +2182,12 @@
       </ul>
       <div class="check-actions">
         <button class="btn primary" id="clampBtn3" type="button">現実の範囲に戻す</button>
-        <button class="btn" id="gotoSlidersBtn2" type="button">スライダーに戻る ↑</button>
+        <button class="btn" id="gotoSlidersBtn2" type="button">部位ごとの調整に戻る ↑</button>
       </div>
     </section>
     <div class="adjust-cta">
       <button class="btn" id="compareCtaBtn" type="button">ビフォアフターを比べる ↑</button>
-      <button class="btn primary" type="button" data-goto="price">この顔の価格比較を見る →</button>
+      <button class="btn primary" id="adjustPriceBtn" type="button" data-goto="price" hidden>この顔だと総額いくら・何日休むか見る →</button>
     </div>
     </div>
    </div>
@@ -2084,11 +2240,14 @@
       <script>
       (function(){
         var box=document.getElementById('githubPagesBox');
-        if(!box||!window.fetch)return;
+        var top=document.getElementById('githubTopLink');
+        if(!window.fetch)return;
         fetch('assets/aura-github-pages.zip',{method:'HEAD'}).then(function(r){
-          if(r.ok)box.hidden=false;
+          if(r.ok){ if(box)box.hidden=false; if(top)top.hidden=false; }
         }).catch(function(){
-          if(location.protocol.indexOf('http')===0)box.hidden=false;
+          if(location.protocol.indexOf('http')===0){
+            if(box)box.hidden=false; if(top)top.hidden=false;
+          }
         });
       })();
       </script>
@@ -2184,22 +2343,29 @@
     ]
   };
 
+  /* preset names say the result, not the recipe; the strong
+     under-eye/cheek one (formerly a reference-reel label nobody
+     else could decode) sits last */
   var PRESETS = [
-    {name:'参考リールの+61/+76', view:'profile',
-     front:{}, profile:{rim:61, cheekProj:76}},
-    {name:'ナチュラル',
+    {name:'自然に整える',
      front:{eyeSize:20,browUp:10,noseHigh:20,noseWing:-15,cheek:10,jaw:-20,lip:15,corner:20},
      profile:{rim:35,cheekProj:30,noseProj:25,chinProj:20,lipProj:10,forehead:15,jawline:20}},
-    {name:'鼻＋顎を整える',
+    {name:'鼻と顎を整える',
      front:{noseHigh:45,noseWing:-30,jaw:-10,chinLong:10},
      profile:{rim:20,cheekProj:15,noseProj:60,noseUp:25,chinProj:55}},
-    {name:'小顔シャープ',
+    {name:'小さくシャープに',
      front:{browUp:20,cheek:-10,jaw:-55,faceWide:-30,chinLong:20,lip:-10},
      profile:{rim:10,cheekProj:-15,chinProj:35,jawline:55}},
-    {name:'柔らかい印象',
+    {name:'柔らかい印象に',
      front:{eyeSize:35,browUp:-5,cheek:25,jaw:-25,lip:40,corner:35},
-     profile:{rim:45,cheekProj:50,noseProj:10,lipProj:35,forehead:35}}
+     profile:{rim:45,cheekProj:50,noseProj:10,lipProj:35,forehead:35}},
+    {name:'目の下を前に（強め）', view:'profile',
+     front:{}, profile:{rim:61, cheekProj:76}}
   ];
+  /* no part is "selected" until the user actually touches one:
+     before that every mark stays a small quiet dot and no bar
+     covers the photo */
+  var partTouched = false;
 
   /* ================= neutrality core: reality range + trade-offs =================
      real = slider % range generally reachable with procedures offered in Japan.
@@ -3023,7 +3189,9 @@
     }
     document.getElementById('verdictWord').textContent = word;
     document.getElementById('verdictMini').textContent =
-      word === '—' ? '眼窩 判定不可' : '眼窩 ' + word;
+      word === '—' ? '目の下 判定不可'
+      : '目の下の骨：' + (word === 'Positive' ? '前'
+          : word === 'Negative' ? '後ろ' : '同じくらい');
     document.getElementById('verdictJp').textContent = jp;
     var segs = document.getElementById('verdictSegs').children;
     for(var i = 0; i < 3; i++) segs[i].className = i === seg ? 'on' : '';
@@ -3362,7 +3530,7 @@
     if(!r.rows.length){
       var p = document.createElement('p');
       p.className = 'lead';
-      p.textContent = 'まだ何も変えていません。顔に全部出ている印のうち、変えたい部位を直接引っ張るか、下のスライダーを動かすと、ここに「何をどう変えたか」が並びます。変え終わったら「前後比較」でビフォーと比べられます。';
+      p.textContent = 'まだ何も変えていません。完成像を押すか、気になる所の点を引くと、ここに「何をどう変えたか」が並びます。変え終わったら「前後比較」でビフォーと比べられます。';
       list.appendChild(p);
       var p2 = document.createElement('p');
       p2.className = 'lead';
@@ -3375,12 +3543,13 @@
       var chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'changed-chip' + (over ? ' over' : '');
-      chip.appendChild(document.createTextNode(PARAM_LABEL[row.id] + ' ' + fmtVal(row.v)));
+      chip.appendChild(document.createTextNode(PARAM_LABEL[row.id] + ' ' + fmtStrength(row.v)));
       var sm = document.createElement('small');
       sm.textContent = row.vw === 'profile' ? '横顔' : '正面';
       chip.appendChild(sm);
-      chip.setAttribute('aria-label', PARAM_LABEL[row.id] + ' ' + fmtVal(row.v) + 'のスライダーへ移動');
+      chip.setAttribute('aria-label', PARAM_LABEL[row.id] + ' ' + fmtStrength(row.v) + 'の調整へ移動');
       chip.addEventListener('click', function(){
+        partTouched = true;
         selectedPart[row.vw] = row.id;
         if(row.vw !== view) setView(row.vw);
         else updatePhotoEditor();
@@ -3438,6 +3607,20 @@
       ? '費用0円・ダウンタイムなし'
       : '合計 ' + fmtTotal(r) + '・施術' + r.procs.length + '件' +
         (r.dtMax ? '・腫れ最大 ' + r.dtMax.dtShort : '');
+    /* first-visit flow: the one guide line names the next move.
+       Once the face has changed it points at the detail pane and
+       the 価格比較 tab instead of growing a price CTA under the
+       photo, which used to shrink the face it was pricing */
+    var guide = document.getElementById('firstGuide');
+    if(guide) guide.innerHTML = r.activeCount === 0
+      ? '<b>次の一手</b>気になる所の点を引くか、完成像を押す'
+      : '<b>次の一手</b>下で細かく調整するか、価格比較へ';
+    var realityBar = document.querySelector('.reality-bar');
+    if(realityBar) realityBar.classList.toggle('has-change', r.activeCount > 0);
+    document.getElementById('gotoRealityBtn').hidden = r.activeCount === 0;
+    document.getElementById('clampBtn').hidden = r.activeCount === 0;
+    var adjustPriceBtn = document.getElementById('adjustPriceBtn');
+    if(adjustPriceBtn) adjustPriceBtn.hidden = r.activeCount === 0;
     document.getElementById('realityTabBadge').hidden = r.level < 2;
     var compareBtnEl = document.getElementById('compareBtn');
     if(compareBtnEl)
@@ -3614,7 +3797,7 @@
         lab.appendChild(badge);
       }
       var ends = document.createElement('span'); ends.className = 'slider-ends-inline';
-      ends.textContent = p.lo + ' → ' + p.hi;
+      ends.textContent = '← ' + p.lo + '　0　' + p.hi + ' →';
       var val = document.createElement('span'); val.className = 'val';
       head.appendChild(lab); head.appendChild(ends); head.appendChild(val);
       var scale = document.createElement('div'); scale.className = 'slider-scale';
@@ -3628,9 +3811,10 @@
       inp.addEventListener('input', function(){
         exitCompareForEdit();
         /* the line in the photo follows the part being edited here */
+        partTouched = true;
         selectedPart[view] = p.id;
         values[view][p.id] = Number(inp.value);
-        val.textContent = fmtVal(values[view][p.id]);
+        val.textContent = fmtStrength(values[view][p.id]);
         clearPresetActive(); refresh();
       });
       scale.appendChild(inp);
@@ -3655,11 +3839,12 @@
       }
       sliderList.appendChild(row);
       sliderEls[view][p.id] = inp; valEls[view][p.id] = val;
-      val.textContent = av.ok ? fmtVal(values[view][p.id]) : '判定不可';
+      val.textContent = av.ok ? fmtStrength(values[view][p.id]) : '判定不可';
       });
     });
   }
   function fmtVal(v){ return (v > 0 ? '+' : '') + Math.round(v) + '%'; }
+  function fmtStrength(v){ return '強さ ' + fmtVal(v); }
   function paintZones(){
     ['front','profile'].forEach(function(vw){
       Object.keys(markerEls[vw]).forEach(function(id){
@@ -3682,7 +3867,7 @@
       Object.keys(sliderEls[vw]).forEach(function(id){
         if(sliderEls[vw][id].isConnected){
           sliderEls[vw][id].value = Math.round(values[vw][id]);
-          valEls[vw][id].textContent = fmtVal(values[vw][id]);
+          valEls[vw][id].textContent = fmtStrength(values[vw][id]);
         }
       });
     });
@@ -3700,7 +3885,7 @@
     presetsEl.appendChild(b); presetBtns.push(b);
   });
   var resetBtn = document.createElement('button');
-  resetBtn.className = 'preset reset'; resetBtn.textContent = 'リセット';
+  resetBtn.className = 'preset reset'; resetBtn.textContent = '元に戻す';
   resetBtn.addEventListener('click', function(){
     applyPreset({front:{}, profile:{}}); clearPresetActive();
   });
@@ -3711,6 +3896,8 @@
   var tweenId = null;
   function applyPreset(preset){
     exitCompareForEdit();
+    if(!Object.keys(preset.front || {}).length &&
+       !Object.keys(preset.profile || {}).length) partTouched = false;
     if(tweenId) cancelAnimationFrame(tweenId);
     var target = {front:{}, profile:{}};
     ['front','profile'].forEach(function(vw){
@@ -4144,6 +4331,7 @@
       b.addEventListener('click', function(){
         if(alignState) return;
         exitCompareForEdit();
+        partTouched = true;
         if(pointsOn){
           pointsOn = false; syncOverlayButtons(); drawPoints();
         }
@@ -4202,7 +4390,7 @@
     Object.keys(partChipEls).forEach(function(id){
       var rec = partChipEls[id], v = Math.round(values[view][id]);
       rec.btn.setAttribute('aria-pressed',
-        String(id === selectedPart[view] && !lineOff));
+        String(id === selectedPart[view] && partTouched && !lineOff));
       rec.btn.classList.toggle('has-value', v !== 0);
       rec.cv.textContent = v !== 0 ? fmtVal(v) : '';
     });
@@ -4217,7 +4405,7 @@
     partOverlay.style.display = show ? '' : 'none';
     partOverlay.toggleAttribute('hidden', !show);
     partHandlesEl.style.display = show ? '' : 'none';
-    photoSlider.hidden = !show;
+    photoSlider.hidden = !show || !partTouched;
     if(!show) return;
 
     /* every part's line and mark, all at once: untouched parts stay
@@ -4247,20 +4435,20 @@
       var geo = PART_GEO[view][pid];
       var pv = values[view][pid], ps = pv/100;
       var base = geo.base(A), disp = geo.disp(A);
-      var sel = pid === selectedPart[view];
+      var sel = pid === selectedPart[view] && partTouched;
       var changed = Math.round(pv) !== 0;
       var pOver = overAmount(view, pid, pv) > 0 ||
                   (Math.abs(pv) >= 5 && !tradeOf(view, pid, pv));
       var dAttr = geo.curve(A, pv).map(smoothPath).join('');
       els.under.setAttribute('d', dAttr);
-      els.under.setAttribute('stroke-width', sel ? '1.15' : '0.8');
+      els.under.setAttribute('stroke-width', sel ? '1.0' : (changed ? '0.55' : '0.45'));
       els.curve.setAttribute('d', dAttr);
       els.curve.setAttribute('stroke',
         pOver ? '#b03a2e' : (sel || changed ? '#b85c38'
                                             : 'rgba(255,255,255,.92)'));
       els.curve.setAttribute('stroke-width',
-        sel ? '0.6' : (changed ? '0.5' : '0.36'));
-      els.curve.setAttribute('opacity', sel || changed ? '1' : '.75');
+        sel ? '0.55' : (changed ? '0.42' : '0.26'));
+      els.curve.setAttribute('opacity', sel || changed ? '.95' : '.5');
       /* dashed track (the mark's whole travel, -100% to +100%) and
          the hollow 0% circle belong to the selected part only */
       var off = handleOffset(pid, A);
@@ -4283,11 +4471,11 @@
       els.handle.classList.toggle('changed', changed && !sel);
       els.handle.classList.toggle('over', pOver);
       els.handle.setAttribute('data-label', sel
-        ? (CHIP_LABEL[pid] || p.label) + ' ' + fmtVal(pv)
+        ? (CHIP_LABEL[pid] || p.label) + ' ' + fmtStrength(pv)
         : fmtVal(pv));
       els.handle.setAttribute('aria-valuenow', String(Math.round(pv)));
       els.handle.setAttribute('aria-label',
-        p.label + ' ' + fmtVal(pv) + '（印を引っ張って変える）');
+        p.label + ' 変化の' + fmtStrength(pv) + '（点を引っ張って変える）');
     });
 
     /* the bar inside the photo edits the selected part */
@@ -4301,7 +4489,7 @@
       psRange.value = Math.round(v);
     psRange.setAttribute('aria-label', p.label);
     var psVal = document.getElementById('psVal');
-    psVal.textContent = fmtVal(v);
+    psVal.textContent = fmtStrength(v);
     psVal.classList.toggle('over', over);
     var trd = TRADE[view][id];
     var bandLo = trd.minus ? trd.real[0] : 0;
@@ -4314,7 +4502,7 @@
     marker.classList.toggle('over', over);
     /* confidence lives in the pose note under the photo, not on it */
     document.getElementById('psHint').textContent =
-      p.lo + ' → ' + p.hi + '　印を引っ張るかバーで／詳しくは下で';
+      '← ' + p.lo + '　0　' + p.hi + ' →　端ほど強い';
   }
   /* pull any mark directly — no chip tap first. Pulling selects
      that part, so the bar and the name label follow the finger.
@@ -4324,7 +4512,9 @@
   function attachPartHandle(handleEl, id){
     handleEl.addEventListener('focus', function(){
       if(alignState || compareOn) return;
-      if(selectedPart[view] !== id){
+      var wasTouched = partTouched;
+      partTouched = true;
+      if(selectedPart[view] !== id || !wasTouched){
         selectedPart[view] = id;
         updatePhotoEditor();
       }
@@ -4336,6 +4526,7 @@
       if(pointsOn){
         pointsOn = false; syncOverlayButtons(); drawPoints();
       }
+      partTouched = true;
       selectedPart[view] = id;
       lineOff = false;
       var startVal = values[view][id];
@@ -4372,6 +4563,7 @@
       else return;
       e.preventDefault(); e.stopPropagation();
       exitCompareForEdit();
+      partTouched = true;
       selectedPart[view] = id;
       values[view][id] = clamp(values[view][id] + delta, -100, 100);
       clearPresetActive(); syncSliders(); refresh();
@@ -4382,6 +4574,7 @@
   });
   psRange.addEventListener('input', function(){
     exitCompareForEdit();
+    partTouched = true;
     values[view][selectedPart[view]] = Number(psRange.value);
     clearPresetActive(); syncSliders(); refresh();
   });
@@ -4419,8 +4612,9 @@
     var ph = currentPhoto();
     var A = ph && ph.anchors;
     document.getElementById('controlsTitle').textContent =
-      view === 'front' ? '正面を変える'
-      : (A && A.orientation === 'diagonal' ? '斜めの顔を変える' : '横顔を変える');
+      view === 'front' ? '部位ごとに細かく調整（正面）'
+      : (A && A.orientation === 'diagonal'
+          ? '部位ごとに細かく調整（斜め）' : '部位ごとに細かく調整（横顔）');
     if(!note) return;
     if(sourceName !== 'own' || !ph || !A || !A.orientation){
       note.hidden = true; note.innerHTML = ''; return;
@@ -5249,6 +5443,7 @@
     return vw;
   }
   function finishOwnPhoto(vw, message){
+    partTouched = false;
     closeAlign();
     sourceName = 'own'; syncSourceTabs();
     pointsOn = false; syncOverlayButtons();
@@ -5263,7 +5458,7 @@
     var vw = bakeAlignAndStore({manualAligned:!a.landmarks,
                                 keepOther:!a.landmarks});
     finishOwnPhoto(vw, a.pose
-      ? orientationLabel(a.pose.orientation) + 'として判定しました。まず完成像を選ぶか、下のスライダーで変えられます'
+      ? orientationLabel(a.pose.orientation) + 'として判定しました。完成像を押すか、気になる所の点を引いてください'
       : '手動の点で合わせました。写真に印は出ません。下のチップ／スライダーで変えられます');
   }
   /* detection failed: straight to the editor with the photo as-is.
@@ -5303,7 +5498,7 @@
     finishOwnPhoto(vw,
       orientationLabel(pose.orientation) + 'として判定しました（約' +
       Math.round(pose.yawAbs) +
-      '°）。まず完成像を選ぶか、価格比較へ進めます');
+      '°）。完成像を押すか、気になる所の点を引いてください');
   }
   /* a photo from the picker or the camera goes through the same
      on-device 478-point judgement, straight to the editor */
@@ -5475,6 +5670,7 @@
       var next = tab.getAttribute('data-source');
       var reclickOwn = next === 'own' && sourceName === 'own';
       sourceName = next;
+      partTouched = false;
       syncSourceTabs();
       showCurrent(); drawPoints();
       if(sourceName === 'own') ensureLandmarker().catch(function(){});
@@ -5484,6 +5680,7 @@
   });
   function setView(vw){
     view = vw;
+    partTouched = false;
     document.querySelectorAll('.view-seg button').forEach(function(b){
       b.setAttribute('aria-selected', String(b.getAttribute('data-view') === vw));
     });
@@ -6671,7 +6868,7 @@
     if(btn){
       btn.setAttribute('aria-expanded', String(active));
       btn.querySelector('.sheet-toggle-label').textContent =
-        active ? '顔を大きくする' : '詳しく調整する（スライダー）';
+        active ? '顔を大きくする' : '部位ごとに細かく調整';
       btn.querySelector('.sheet-toggle-arrow').textContent =
         active ? '↓' : '↑';
     }
@@ -6724,9 +6921,10 @@
      exactly as it was. */
   var pcWide = null;
   var adjustColEl = document.getElementById('adjustCol');
+  /* the source/view tabs and the retake bar stay in the photo card,
+     above and below the photo: nothing large rides on the face */
   var pcBlocks = [
-    {el:document.querySelector('.topbar'), to:stage},
-    {el:document.getElementById('retakeBar'), to:stage},
+    {el:document.getElementById('firstGuide'), to:adjustColEl},
     {el:document.querySelector('.preset-bar'), to:adjustColEl},
     {el:document.getElementById('partChips'), to:adjustColEl},
     {el:document.getElementById('poseNote'), to:adjustColEl},
